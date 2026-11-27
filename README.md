@@ -2,7 +2,7 @@
 
 Fault detection, energy margins and hub coverage for drone delivery, built on three public datasets in Snowflake and dbt.
 
-**[Analysis notebook (HTML)](https://tee-works.github.io/flight-reliability-analytics/flight_reliability.html)** | [dbt models](dbt/models) | [Detector](detect/train_detector.py) | [Hub plan](gis/hub_coverage.py)
+**[Tableau dashboard](https://public.tableau.com/app/profile/iyanujesu.akinyefa/viz/FlightReliabilityAnalytics/Flightreliabilityonrealflightlogs)** | [Analysis notebook (HTML)](https://tee-works.github.io/flight-reliability-analytics/flight_reliability.html) | [dbt models](dbt/models) | [Detector](detect/train_detector.py) | [Hub plan](gis/hub_coverage.py)
 
 ## The questions
 
@@ -26,7 +26,7 @@ None of this is Zipline data, which is not public. These datasets are the closes
 raw CSV / GeoPackage --ingest/*.py--> Parquet --load/snowflake_load.py--> Snowflake RAW
     --dbt (staging -> intermediate -> marts, 36 models and tests)--> ANALYTICS_*
     --detect/train_detector.py, gis/hub_coverage.py--> RAW.DETECTOR_*, RAW.HUB_PLAN --dbt--> scorecard and coverage marts
-    --notebooks/, tableau/--> charts
+    --notebooks/, tableau/--> charts and the Tableau Public dashboard
 ```
 
 The main shared model is `fct_flight_telemetry`: one row per flight per half second, with roll, pitch and yaw tracking error (commanded minus measured), altitude and cross-track error, climb and groundspeed aligned from topics logged at different rates (the 2.5 Hz HUD is joined to the 20 Hz attitude stream with an ASOF join), plus 2-second rolling means and changes. The detector and the dashboards both read it.
