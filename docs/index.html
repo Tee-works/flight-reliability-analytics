@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Reliability Analytics</title>
+<style>
+:root{--bg:#fff;--fg:#0f172a;--mut:#475569;--line:#e2e8f0;--acc:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--line:#1e293b;--acc:#93c5fd}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 16px}
+h1{font-size:28px;margin:0 0 6px}p{color:var(--mut)}a{color:var(--acc)}
+ul{padding-left:20px}li{margin:6px 0}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:20px 0}
+.k div{border:1px solid var(--line);border-radius:8px;padding:12px}.k b{display:block;font-size:22px}.k span{color:var(--mut);font-size:14px}
+img{width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>Flight Reliability Analytics</h1>
+<p>Fault detection, energy margins and hub coverage for drone delivery, built on real public flight logs in Snowflake and dbt.</p>
+<div class="k">
+<div><b>12 of 23</b><span>engine failures caught from fixed-wing telemetry</span></div>
+<div><b>3.3 s</b><span>fastest detection after the fault</span></div>
+<div><b>0</b><span>false alarms on healthy flights</span></div>
+<div><b>72%</b><span>of flights flew with a dead airspeed sensor</span></div>
+</div>
+<ul>
+<li><a href="https://public.tableau.com/app/profile/iyanujesu.akinyefa/viz/FlightReliabilityAnalytics/Flightreliabilityonrealflightlogs">Tableau dashboard</a></li>
+<li><a href="flight_reliability.html">Analysis notebook</a></li>
+<li><a href="https://github.com/Tee-works/flight-reliability-analytics">Code, dbt models and write-up</a></li>
+</ul>
+<img src="figures/engine_failure_trace.png" alt="Engine failure trace: climb, pitch error and risk score with fault onset and alarm marked">
+<img src="figures/hub_plan_map.png" alt="Twelve-hub plan over Nigerian health facilities with 80 km reach">
+<p>Data: CMU AirLab ALFA (CC BY 4.0), CMU package-delivery energy dataset (CC BY 4.0), GRID3 NGA Health Facilities v4.0 (CC BY).</p>
+</body>
+</html>
