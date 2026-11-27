@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: fct_flight_telemetry
+    description: Half-second telemetry per ALFA flight with rolling features and the fault label.
+    columns:
+      - name: flight_id
+        tests: [not_null]
+      - name: fault_active
+        tests:
+          - accepted_values:
+              arguments: {values: [0, 1]}
+  - name: dim_flight
+    columns:
+      - name: flight_id
+        tests: [not_null, unique]
+      - name: fault_type
+        tests:
+          - accepted_values:
+              arguments: {values: ['engine', 'elevator', 'aileron', 'rudder', 'rudder_and_aileron', 'none', 'unlabelled']}
+  - name: fct_fault_detection
+    columns:
+      - name: flight_id
+        tests: [not_null, unique]
+      - name: detected
+        tests: [not_null]
+      - name: false_alarm
+        tests: [not_null]
+  - name: fct_delivery_flight_energy
+    columns:
+      - name: flight
+        tests: [not_null, unique]
+      - name: energy_wh
+        tests: [not_null]
+  - name: fct_facility_coverage
+    columns:
+      - name: facility_id
+        tests: [not_null, unique]
+  - name: mart_hub_plan
+    columns:
+      - name: hub_rank
+        tests: [not_null, unique]

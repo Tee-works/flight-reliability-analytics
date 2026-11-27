@@ -1,0 +1,9 @@
+raw/
+staged/
+__pycache__/
+.venv/
+target/
+dbt_packages/
+logs/
+.ipynb_checkpoints/
+*.duckdb

@@ -1,0 +1,27 @@
+version: 2
+sources:
+  - name: raw
+    database: FLIGHT_RELIABILITY
+    schema: RAW
+    description: Loaded as-is from the public datasets by load/snowflake_load.py.
+    tables:
+      - name: alfa_flights
+        description: One row per ALFA flight segment (CMU AirLab, Carbon Z T-28 fixed-wing UAV, 2018).
+      - name: alfa_fault_status
+        description: Ground truth. Rows published on the failure_status topic once a fault is injected.
+      - name: alfa_roll
+      - name: alfa_pitch
+      - name: alfa_yaw
+      - name: alfa_airspeed
+      - name: alfa_nav_errors
+      - name: alfa_vfr_hud
+      - name: cmu_flight_parameters
+        description: CMU package-delivery quadcopter flights (Rodrigues et al. 2021), one row per flight.
+      - name: cmu_flight_samples
+        description: ~10 Hz samples per CMU flight, including anemometer wind and battery voltage/current.
+      - name: grid3_health_facilities
+        description: GRID3 NGA Health Facilities v4.0 (Nov 2026), 70k facility points with quality flags.
+      - name: detector_alarms
+        description: Written by detect/train_detector.py; first alarm per flight from the leave-one-flight-out model.
+      - name: hub_plan
+        description: Written by gis/hub_coverage.py; candidate hub sites chosen in order, with marginal coverage.
